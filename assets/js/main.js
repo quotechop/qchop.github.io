@@ -1,4 +1,4 @@
-// QuoteChop LLC - Main JavaScript
+// QuoteChop Solutions - Main JavaScript
 // Optimized for GitHub Pages performance
 
 document.addEventListener('DOMContentLoaded', function() {

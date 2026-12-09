@@ -1,7 +1,7 @@
-# QuoteChop LLC Website
+# QuoteChop Solutions Website
 
 ## Overview
-Professional institutional electronics and IT infrastructure website for QuoteChop LLC, serving universities, research institutions, and government-linked educational programs.
+Professional institutional electronics and IT infrastructure website for QuoteChop Solutions, serving universities, research institutions, and government-linked educational programs.
 
 ## Technology Stack
 - **Static Site**: HTML5, CSS3, JavaScript (ES6+)
@@ -94,7 +94,7 @@ For custom domain `www.qchop.com`:
 - **SEO**: Update meta tags and sitemap as needed
 
 ## Support
-For technical support or content updates, contact QuoteChop LLC through the website contact form.
+For technical support or content updates, contact QuoteChop Solutions through the website contact form.
 
 ---
-© 2024 QuoteChop LLC. All rights reserved.
+© 2024 QuoteChop Solutions. All rights reserved.

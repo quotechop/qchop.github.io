@@ -5,7 +5,7 @@
 ### 1. Push to GitHub
 ```bash
 git add .
-git commit -m "Deploy QuoteChop LLC website"
+git commit -m "Deploy QuoteChop Solutions website"
 git push origin main
 ```
 
@@ -62,7 +62,7 @@ For `www.qchop.com`:
 - **Gold Gradient**: Smooth transitions for elegance
 
 ### Gold Elements
-- **LLC Text**: Gold color in logo
+- **Solutions Text**: Gold color in logo
 - **Hero Divider**: Gold gradient bar
 - **Section Headers**: Gold underline accents
 - **Card Hover**: Gold top border on hover

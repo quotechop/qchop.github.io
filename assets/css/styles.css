@@ -1,4 +1,4 @@
-/* QuoteChop LLC - Corporate Stylesheet */
+/* QuoteChop Solutions - Corporate Stylesheet */
 
 /* CSS Variables */
 :root {
@@ -151,7 +151,7 @@ nav {
     letter-spacing: -0.02em;
 }
 
-.logo .llc {
+.logo .brand-suffix {
     font-size: 0.875rem;
     font-weight: 500;
     color: var(--qc-accent);
