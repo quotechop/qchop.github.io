@@ -100,10 +100,10 @@
             <div class="container">
                 <div class="section-header">
                     <h2>Institutional Inquiry Form</h2>
-                    <p>Complete this form for institutional and program-related inquiries. All fields marked with * are required.</p>
+                    <p>Prepare an enquiry below, then send it from your email app. Fields marked * are required.</p>
                 </div>
                 <div class="card" style="max-width: 600px; margin: 0 auto;">
-                    <form id="contact-form" onsubmit="submitContactForm(event)">
+                    <form id="contact-form" style="scroll-margin-top:100px" onsubmit="submitContactForm(event)">
                         <div class="form-group">
                             <label for="name">Full Name *</label>
                             <input type="text" id="name" name="name" required>
@@ -123,6 +123,7 @@
                                 <option value="government">Government Institution</option>
                                 <option value="school">K-12 School System</option>
                                 <option value="nonprofit">Educational Non-Profit</option>
+                                <option value="publisher">Software publisher or distributor</option>
                                 <option value="corporate">Corporate CSR Program</option>
                             </select>
                         </div>
@@ -132,6 +133,7 @@
                             <select id="inquiry-type" name="inquiry-type" required>
                                 <option value="">Select inquiry type</option>
                                 <option value="procurement">Institutional Procurement</option>
+                                <option value="software">Scientific software licensing</option>
                                 <option value="products">Product Information</option>
                                 <option value="partnership">Partnership Opportunity</option>
                                 <option value="csr">CSR Program</option>
@@ -157,12 +159,11 @@
                             <label for="budget">Budget Range</label>
                             <select id="budget" name="budget">
                                 <option value="">Select budget range</option>
-                                <option value="under-50k">Under $50,000</option>
-                                <option value="50k-100k">$50,000 - $100,000</option>
-                                <option value="100k-250k">$100,000 - $250,000</option>
-                                <option value="250k-500k">$250,000 - $500,000</option>
-                                <option value="500k-1m">$500,000 - $1,000,000</option>
-                                <option value="over-1m">Over $1,000,000</option>
+                                <option>Under ₹1 lakh</option>
+                                <option>₹1 lakh to ₹5 lakh</option>
+                                <option>₹5 lakh to ₹10 lakh</option>
+                                <option>₹10 lakh to ₹25 lakh</option>
+                                <option>Over ₹25 lakh</option>
                                 <option value="to-be-determined">To be determined</option>
                             </select>
                         </div>
@@ -180,11 +181,19 @@
                         <div class="form-group">
                             <label>
                                 <input type="checkbox" id="consent" name="consent" required>
-                                I confirm that this inquiry is for institutional or program-related purposes and understand that QuoteChop Solutions serves educational institutions, research organizations, and government-linked programs only. *
+                                This enquiry concerns institutional procurement or a business partnership. *
                             </label>
                         </div>
                         
-                        <button type="submit" class="btn">Submit Institutional Inquiry</button>
+                        <button type="submit" class="btn btn-primary" id="prepare" disabled>Prepare email</button>
+                        <noscript>Please email info@qchop.com directly.</noscript>
+                        <div id="preview" hidden>
+                            <p id="destination"></p>
+                            <label for="draft">Review your message</label>
+                            <textarea id="draft" rows="10" readonly style="width:100%"></textarea>
+                            <p>Nothing has been sent. Open your email app and press Send, or copy the message above into your webmail.</p>
+                            <a id="compose" class="btn btn-primary">Open email app</a>
+                        </div>
                     </form>
                 </div>
             </div>
@@ -363,16 +372,37 @@
 
     <script src="../assets/js/main.js"></script>
     <script>
+        const form = document.getElementById('contact-form');
+        const preview = document.getElementById('preview');
+        const topic = new URLSearchParams(location.search).get('topic');
+        if (topic === 'software' || topic === 'partnership') {
+            form.elements['inquiry-type'].value = topic;
+            if (topic === 'software') {
+                form.elements.requirements.placeholder = 'Product, version, department, campus, user count, licence term and start date';
+            }
+        }
+        document.getElementById('prepare').disabled = false;
+        form.addEventListener('input', () => { preview.hidden = true; });
+
         function submitContactForm(event) {
             event.preventDefault();
-            
-            const formData = new FormData(event.target);
-            const data = Object.fromEntries(formData);
-            
-            // Here you would normally send the data to a server
-            // For now, we'll show a success message
-            alert('Institutional inquiry submitted successfully. Our team will review your requirements and respond within 1-3 business days. For urgent matters, please contact us directly at info@qchop.com.');
-            event.target.reset();
+            const type = form.elements['inquiry-type'];
+            const address = ['software', 'partnership'].includes(type.value)
+                ? 'sandeep@qchop.com' : 'info@qchop.com';
+            const subject = type.selectedOptions[0].text;
+            const body = Array.from(form.querySelectorAll('input[type=text], select, textarea[name]'))
+                .filter(field => field.value.trim())
+                .map(field => {
+                    const value = field.tagName === 'SELECT' ? field.selectedOptions[0].text : field.value.trim();
+                    return field.labels[0].textContent.replace(/\s*\*$/, '') + ': ' + value;
+                }).join('\n\n');
+            const draft = document.getElementById('draft');
+            draft.value = body;
+            document.getElementById('destination').textContent = 'To: ' + address + ' • Subject: ' + subject;
+            document.getElementById('compose').href = 'mailto:' + address
+                + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+            preview.hidden = false;
+            draft.focus();
         }
     </script>
 </body>
